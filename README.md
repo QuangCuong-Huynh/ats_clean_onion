@@ -67,31 +67,6 @@ flowchart TD
 
 ---
 
-## 📊 Requirements Coverage
-
-```mermaid
-pie title ATS Requirements Coverage
-    "Candidate Management" : 20
-    "Job Requisitions" : 15
-    "Applications" : 20
-    "Interviews" : 15
-    "Assessments" : 10
-    "Offers" : 10
-    "Workflow" : 5
-    "IAM Integration" : 5
-```
-
----
-
-1. **Principle Architecture (DDD + Serverless)**
-2. **Business Workflow (Hiring process)**
-3. **User Interaction (Recruiter, Hiring Manager, Candidate, HRBP)**
-4. **Requirements Coverage Chart**
-
-This will give a **visual system overview** directly in the README.
-
----
-
 ## 📊 Business Workflow (Hiring Process)
 
 ```mermaid
