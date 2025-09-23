@@ -1,4 +1,4 @@
-# ats_clean_onion
+# APPLICANT TRACKING SYSTEM MODULE
 Perfect 👍 — let’s refine the **README.md** to be **basic but professional**, and add:
 
 1. **Mermaid diagrams** → requirements, architecture, service interactions.
@@ -6,9 +6,6 @@ Perfect 👍 — let’s refine the **README.md** to be **basic but professional
 
 ---
 
-# 📄 Updated `README.md`
-
-````markdown
 # ATS Module Repo
 
 🚀 **ATS (Applicant Tracking System) Module** built with **Django + DRF + MongoDB**.  
@@ -16,20 +13,48 @@ Follows **Domain-Driven Design (DDD)** and is deployable on **serverless platfor
 
 ---
 
-## 📐 Architecture
+
+## 📐 Principle Architecture
 
 ```mermaid
-graph TD
-    Candidate[Candidate Service] --> Application[Application Service]
-    Job[Job Requisition Service] --> Application
-    Application --> Interview[Interview Service]
-    Interview --> Assessment[Assessment Service]
-    Assessment --> Offer[Offer Service]
-    Offer --> Workflow[Workflow / Pipeline]
-    User[User/IAM Adapter] -->|OIDC/JWT| Candidate
-    User --> Job
-    User --> Workflow
+flowchart TD
+    subgraph UI[User Interfaces]
+        WebApp[Recruiter / HR Web UI]
+        CandidatePortal[Candidate Portal]
+    end
+
+    subgraph API[ATS API Layer]
+        CandidateAPI[Candidate Service]
+        JobAPI[Job Requisition Service]
+        ApplicationAPI[Application Service]
+        InterviewAPI[Interview Service]
+        AssessmentAPI[Assessment Service]
+        OfferAPI[Offer Service]
+        WorkflowAPI[Workflow Service]
+    end
+
+    subgraph Infra[Infrastructure]
+        MongoDB[(MongoDB)]
+        IAM[(IAM: Keycloak / Azure AD / Entra)]
+        Events[(Event Bus / Messaging)]
+    end
+
+    WebApp --> API
+    CandidatePortal --> API
+
+    CandidateAPI --> MongoDB
+    JobAPI --> MongoDB
+    ApplicationAPI --> MongoDB
+    InterviewAPI --> MongoDB
+    AssessmentAPI --> MongoDB
+    OfferAPI --> MongoDB
+    WorkflowAPI --> MongoDB
+
+    API --> Events
+    API --> IAM
 ````
+
+---
 
 * **Candidate**: Applicant profiles
 * **Job Requisition**: Open job positions
@@ -39,6 +64,69 @@ graph TD
 * **Offer**: Job offers
 * **Workflow**: Hiring pipeline orchestration
 * **User/IAM**: Delegated authentication (Keycloak / Azure AD / Entra)
+
+---
+
+## 📊 Requirements Coverage
+
+```mermaid
+pie title ATS Requirements Coverage
+    "Candidate Management" : 20
+    "Job Requisitions" : 15
+    "Applications" : 20
+    "Interviews" : 15
+    "Assessments" : 10
+    "Offers" : 10
+    "Workflow" : 5
+    "IAM Integration" : 5
+```
+
+---
+
+1. **Principle Architecture (DDD + Serverless)**
+2. **Business Workflow (Hiring process)**
+3. **User Interaction (Recruiter, Hiring Manager, Candidate, HRBP)**
+4. **Requirements Coverage Chart**
+
+This will give a **visual system overview** directly in the README.
+
+---
+
+## 📊 Business Workflow (Hiring Process)
+
+```mermaid
+sequenceDiagram
+    participant Candidate
+    participant Recruiter
+    participant System
+    participant HiringManager
+
+    Candidate->>System: Submit Application
+    System->>Recruiter: Notify new application
+    Recruiter->>System: Schedule Interview
+    System->>Candidate: Send Interview Invite
+    Candidate->>System: Attend Interview
+    HiringManager->>System: Provide Feedback
+    System->>Recruiter: Collate Assessment Results
+    Recruiter->>System: Generate Offer
+    System->>Candidate: Send Offer Letter
+```
+
+---
+
+## 👥 User Roles & Interaction
+
+```mermaid
+graph LR
+    Candidate([Candidate]) -->|Apply, View Status| CandidatePortal[Candidate Portal]
+    Recruiter([Recruiter]) -->|Manage Candidates, Schedule Interviews| WebApp
+    HiringManager([Hiring Manager]) -->|Evaluate, Feedback| WebApp
+    HRBP([HR Business Partner]) -->|Pipeline Oversight, Compliance| WebApp
+
+    WebApp --> API
+    CandidatePortal --> API
+    API --> IAM[(IAM: Keycloak / Azure AD / Entra)]
+```
 
 ---
 
