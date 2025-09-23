@@ -224,10 +224,3 @@ pytest tests/
 ## 📄 License
 
 MIT License – free to use and modify.
-
-```
-
----
-
-👉 Do you want me to **expand the Azure Functions section** with a ready-to-use `function.json` and minimal `__init__.py` example for, say, the Candidate API?
-```
