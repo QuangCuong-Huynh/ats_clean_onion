@@ -1,0 +1,476 @@
+# ================================
+# Application APIs
+# ================================
+- unit_spec:
+    id: "ATS-APP-CREATE-API"
+    category: "API/Endpoint"
+    name: "Create Application"
+    nlp_pattern:
+      intent: "create job application"
+      examples: ["Submit application", "Apply for job"]
+    regex_pattern:
+      - pattern: "(create|submit|apply)[ ]+(application|job)"
+        flags: "i"
+    input: ["candidateId", "jobId", "resumeId"]
+    output: ["applicationId", "status"]
+    mapped_layer:
+      api_endpoint: "POST /applications"
+      application_function: "CreateApplicationHandler"
+      domain_method: "Application.create()"
+
+- unit_spec:
+    id: "ATS-APP-GET-API"
+    category: "API/Endpoint"
+    name: "Get Application"
+    nlp_pattern:
+      intent: "get job application"
+      examples: ["View application details", "Get application status"]
+    regex_pattern:
+      - pattern: "(get|view|show)[ ]+(application)"
+        flags: "i"
+    input: ["applicationId"]
+    output: ["applicationProfile"]
+    mapped_layer:
+      api_endpoint: "GET /applications/{id}"
+      application_function: "GetApplicationHandler"
+      domain_method: "ApplicationRepository.findById()"
+
+- unit_spec:
+    id: "ATS-APP-UPDATE-API"
+    category: "API/Endpoint"
+    name: "Update Application"
+    nlp_pattern:
+      intent: "update application"
+      examples: ["Edit application details", "Update job application"]
+    regex_pattern:
+      - pattern: "(update|edit|modify)[ ]+(application)"
+        flags: "i"
+    input: ["applicationId", "status", "notes"]
+    output: ["updatedApplication"]
+    mapped_layer:
+      api_endpoint: "PUT /applications/{id}"
+      application_function: "UpdateApplicationHandler"
+      domain_method: "Application.update()"
+
+- unit_spec:
+    id: "ATS-APP-DELETE-API"
+    category: "API/Endpoint"
+    name: "Delete Application"
+    nlp_pattern:
+      intent: "delete application"
+      examples: ["Withdraw job application", "Remove application"]
+    regex_pattern:
+      - pattern: "(delete|withdraw|remove)[ ]+(application)"
+        flags: "i"
+    input: ["applicationId"]
+    output: ["status"]
+    mapped_layer:
+      api_endpoint: "DELETE /applications/{id}"
+      application_function: "DeleteApplicationHandler"
+      domain_method: "Application.withdraw()"
+
+- unit_spec:
+    id: "ATS-APP-SEARCH-API"
+    category: "API/Endpoint"
+    name: "Search Applications"
+    nlp_pattern:
+      intent: "search job applications"
+      examples: ["List applications by candidate", "Get applications for job"]
+    regex_pattern:
+      - pattern: "(find|search|list|get)[ ]+(applications?)"
+        flags: "i"
+    input: ["candidateId", "jobId", "status"]
+    output: ["applicationList[]"]
+    mapped_layer:
+      api_endpoint: "GET /applications?filters=..."
+      application_function: "SearchApplicationHandler"
+      domain_method: "ApplicationRepository.findByCriteria()"
+
+- unit_spec:
+    id: "ATS-APP-ADVANCE-API"
+    category: "API/Endpoint"
+    name: "Advance Application Stage"
+    nlp_pattern:
+      intent: "advance application stage"
+      examples: ["Move candidate to next round", "Promote application stage"]
+    regex_pattern:
+      - pattern: "(advance|move|promote)[ ]+(application)"
+        flags: "i"
+    input: ["applicationId", "nextStage"]
+    output: ["updatedStage"]
+    mapped_layer:
+      api_endpoint: "POST /applications/{id}/advance-stage"
+      application_function: "AdvanceApplicationStageHandler"
+      domain_method: "Application.advanceStage()"
+
+- unit_spec:
+    id: "ATS-APP-REJECT-API"
+    category: "API/Endpoint"
+    name: "Reject Application"
+    nlp_pattern:
+      intent: "reject application"
+      examples: ["Reject candidate", "Decline application"]
+    regex_pattern:
+      - pattern: "(reject|decline)[ ]+(application|candidate)"
+        flags: "i"
+    input: ["applicationId", "reason"]
+    output: ["status"]
+    mapped_layer:
+      api_endpoint: "POST /applications/{id}/reject"
+      application_function: "RejectApplicationHandler"
+      domain_method: "Application.reject()"
+
+# ================================
+# Interview APIs
+# ================================
+- unit_spec:
+    id: "ATS-INT-CREATE-API"
+    category: "API/Endpoint"
+    name: "Create Interview"
+    nlp_pattern:
+      intent: "create interview"
+      examples: ["Add interview round", "Schedule interview slot"]
+    regex_pattern:
+      - pattern: "(create|add)[ ]+(interview)"
+        flags: "i"
+    input: ["applicationId", "interviewerId", "datetime"]
+    output: ["interviewId"]
+    mapped_layer:
+      api_endpoint: "POST /interviews"
+      application_function: "CreateInterviewHandler"
+      domain_method: "Interview.create()"
+
+- unit_spec:
+    id: "ATS-INT-GET-API"
+    category: "API/Endpoint"
+    name: "Get Interview"
+    nlp_pattern:
+      intent: "get interview details"
+      examples: ["View interview", "Show interview info"]
+    regex_pattern:
+      - pattern: "(get|view|show)[ ]+(interview)"
+        flags: "i"
+    input: ["interviewId"]
+    output: ["interviewDetails"]
+    mapped_layer:
+      api_endpoint: "GET /interviews/{id}"
+      application_function: "GetInterviewHandler"
+      domain_method: "InterviewRepository.findById()"
+
+- unit_spec:
+    id: "ATS-INT-UPDATE-API"
+    category: "API/Endpoint"
+    name: "Update Interview"
+    nlp_pattern:
+      intent: "update interview"
+      examples: ["Reschedule interview", "Edit interview"]
+    regex_pattern:
+      - pattern: "(update|edit|modify|reschedule)[ ]+(interview)"
+        flags: "i"
+    input: ["interviewId", "datetime", "interviewerId"]
+    output: ["updatedInterview"]
+    mapped_layer:
+      api_endpoint: "PUT /interviews/{id}"
+      application_function: "UpdateInterviewHandler"
+      domain_method: "Interview.update()"
+
+- unit_spec:
+    id: "ATS-INT-DELETE-API"
+    category: "API/Endpoint"
+    name: "Delete Interview"
+    nlp_pattern:
+      intent: "delete interview"
+      examples: ["Cancel interview", "Remove interview"]
+    regex_pattern:
+      - pattern: "(delete|cancel|remove)[ ]+(interview)"
+        flags: "i"
+    input: ["interviewId"]
+    output: ["status"]
+    mapped_layer:
+      api_endpoint: "DELETE /interviews/{id}"
+      application_function: "DeleteInterviewHandler"
+      domain_method: "Interview.cancel()"
+
+- unit_spec:
+    id: "ATS-INT-SCHEDULE-API"
+    category: "API/Endpoint"
+    name: "Schedule Interview"
+    nlp_pattern:
+      intent: "schedule interview"
+      examples: ["Schedule interview time", "Book interview"]
+    regex_pattern:
+      - pattern: "(schedule|book)[ ]+(interview)"
+        flags: "i"
+    input: ["interviewId", "datetime", "interviewerId"]
+    output: ["status"]
+    mapped_layer:
+      api_endpoint: "POST /interviews/{id}/schedule"
+      application_function: "ScheduleInterviewHandler"
+      domain_method: "Interview.schedule()"
+
+- unit_spec:
+    id: "ATS-INT-FEEDBACK-API"
+    category: "API/Endpoint"
+    name: "Submit Interview Feedback"
+    nlp_pattern:
+      intent: "submit interview feedback"
+      examples: ["Add interview feedback", "Post feedback"]
+    regex_pattern:
+      - pattern: "(feedback|review|comment)[ ]+(interview)"
+        flags: "i"
+    input: ["interviewId", "feedback", "rating"]
+    output: ["status"]
+    mapped_layer:
+      api_endpoint: "POST /interviews/{id}/feedback"
+      application_function: "SubmitInterviewFeedbackHandler"
+      domain_method: "Interview.submitFeedback()"
+
+# ================================
+# Assessment APIs
+# ================================
+- unit_spec:
+    id: "ATS-ASM-CREATE-API"
+    category: "API/Endpoint"
+    name: "Create Assessment"
+    nlp_pattern:
+      intent: "create assessment"
+      examples: ["Add test", "Create candidate assessment"]
+    regex_pattern:
+      - pattern: "(create|add)[ ]+(assessment|test)"
+        flags: "i"
+    input: ["applicationId", "testType"]
+    output: ["assessmentId"]
+    mapped_layer:
+      api_endpoint: "POST /assessments"
+      application_function: "CreateAssessmentHandler"
+      domain_method: "Assessment.create()"
+
+- unit_spec:
+    id: "ATS-ASM-ASSIGN-API"
+    category: "API/Endpoint"
+    name: "Assign Assessment"
+    nlp_pattern:
+      intent: "assign assessment"
+      examples: ["Assign test to candidate"]
+    regex_pattern:
+      - pattern: "(assign|give)[ ]+(assessment|test)"
+        flags: "i"
+    input: ["assessmentId", "candidateId"]
+    output: ["status"]
+    mapped_layer:
+      api_endpoint: "POST /assessments/{id}/assign"
+      application_function: "AssignAssessmentHandler"
+      domain_method: "Assessment.assign()"
+
+- unit_spec:
+    id: "ATS-ASM-SUBMIT-API"
+    category: "API/Endpoint"
+    name: "Submit Assessment"
+    nlp_pattern:
+      intent: "submit assessment"
+      examples: ["Submit test answers", "Send completed assessment"]
+    regex_pattern:
+      - pattern: "(submit|send)[ ]+(assessment|test)"
+        flags: "i"
+    input: ["assessmentId", "answers"]
+    output: ["status", "score"]
+    mapped_layer:
+      api_endpoint: "POST /assessments/{id}/submit"
+      application_function: "SubmitAssessmentHandler"
+      domain_method: "Assessment.submit()"
+
+- unit_spec:
+    id: "ATS-ASM-SCORE-API"
+    category: "API/Endpoint"
+    name: "Score Assessment"
+    nlp_pattern:
+      intent: "score assessment"
+      examples: ["Score test", "Evaluate assessment"]
+    regex_pattern:
+      - pattern: "(score|evaluate|grade)[ ]+(assessment|test)"
+        flags: "i"
+    input: ["assessmentId"]
+    output: ["score", "status"]
+    mapped_layer:
+      api_endpoint: "POST /assessments/{id}/score"
+      application_function: "ScoreAssessmentHandler"
+      domain_method: "Assessment.score()"
+
+# ================================
+# Offer APIs
+# ================================
+- unit_spec:
+    id: "ATS-OFFER-CREATE-API"
+    category: "API/Endpoint"
+    name: "Create Offer"
+    nlp_pattern:
+      intent: "create job offer"
+      examples: ["Generate offer letter", "Create job offer"]
+    regex_pattern:
+      - pattern: "(create|generate)[ ]+(offer)"
+        flags: "i"
+    input: ["applicationId", "salary", "startDate"]
+    output: ["offerId"]
+    mapped_layer:
+      api_endpoint: "POST /offers"
+      application_function: "CreateOfferHandler"
+      domain_method: "Offer.create()"
+
+- unit_spec:
+    id: "ATS-OFFER-APPROVE-API"
+    category: "API/Endpoint"
+    name: "Approve Offer"
+    nlp_pattern:
+      intent: "approve job offer"
+      examples: ["Approve offer letter"]
+    regex_pattern:
+      - pattern: "(approve|confirm)[ ]+(offer)"
+        flags: "i"
+    input: ["offerId", "approverId"]
+    output: ["status"]
+    mapped_layer:
+      api_endpoint: "POST /offers/{id}/approve"
+      application_function: "ApproveOfferHandler"
+      domain_method: "Offer.approve()"
+
+- unit_spec:
+    id: "ATS-OFFER-SIGN-API"
+    category: "API/Endpoint"
+    name: "Sign Offer"
+    nlp_pattern:
+      intent: "sign offer"
+      examples: ["Sign offer letter", "Accept job offer"]
+    regex_pattern:
+      - pattern: "(sign|accept)[ ]+(offer)"
+        flags: "i"
+    input: ["offerId", "candidateId"]
+    output: ["status"]
+    mapped_layer:
+      api_endpoint: "POST /offers/{id}/sign"
+      application_function: "SignOfferHandler"
+      domain_method: "Offer.sign()"
+
+# ================================
+# Workflow APIs
+# ================================
+- unit_spec:
+    id: "ATS-WORKFLOW-CREATE-API"
+    category: "API/Endpoint"
+    name: "Create Workflow"
+    nlp_pattern:
+      intent: "create workflow"
+      examples: ["Add new recruitment pipeline"]
+    regex_pattern:
+      - pattern: "(create|add)[ ]+(workflow|pipeline)"
+        flags: "i"
+    input: ["name", "stages"]
+    output: ["workflowId"]
+    mapped_layer:
+      api_endpoint: "POST /workflow"
+      application_function: "CreateWorkflowHandler"
+      domain_method: "Workflow.create()"
+
+- unit_spec:
+    id: "ATS-WORKFLOW-ADVANCE-API"
+    category: "API/Endpoint"
+    name: "Advance Workflow"
+    nlp_pattern:
+      intent: "advance workflow"
+      examples: ["Move pipeline forward"]
+    regex_pattern:
+      - pattern: "(advance|move|progress)[ ]+(workflow|pipeline)"
+        flags: "i"
+    input: ["workflowId", "stage"]
+    output: ["status"]
+    mapped_layer:
+      api_endpoint: "POST /workflow/{id}/advance"
+      application_function: "AdvanceWorkflowHandler"
+      domain_method: "Workflow.advance()"
+
+- unit_spec:
+    id: "ATS-WORKFLOW-ROLLBACK-API"
+    category: "API/Endpoint"
+    name: "Rollback Workflow"
+    nlp_pattern:
+      intent: "rollback workflow"
+      examples: ["Revert workflow stage"]
+    regex_pattern:
+      - pattern: "(rollback|revert|back)[ ]+(workflow|pipeline)"
+        flags: "i"
+    input: ["workflowId", "stage"]
+    output: ["status"]
+    mapped_layer:
+      api_endpoint: "POST /workflow/{id}/rollback"
+      application_function: "RollbackWorkflowHandler"
+      domain_method: "Workflow.rollback()"
+
+# ================================
+# Reports APIs
+# ================================
+- unit_spec:
+    id: "ATS-RPT-TIME-HIRE-API"
+    category: "API/Endpoint"
+    name: "Get Time to Hire Report"
+    nlp_pattern:
+      intent: "generate time to hire report"
+      examples: ["Get time to hire metrics"]
+    regex_pattern:
+      - pattern: "(time[ ]*to[ ]*hire)"
+        flags: "i"
+    input: ["dateRange"]
+    output: ["avgTimeToHire"]
+    mapped_layer:
+      api_endpoint: "GET /reports/time-to-hire"
+      application_function: "TimeToHireReportHandler"
+      domain_method: "Analytics.calculateTimeToHire()"
+
+- unit_spec:
+    id: "ATS-RPT-PIPELINE-API"
+    category: "API/Endpoint"
+    name: "Get Pipeline Health Report"
+    nlp_pattern:
+      intent: "generate pipeline health report"
+      examples: ["Get recruitment pipeline stats"]
+    regex_pattern:
+      - pattern: "(pipeline|funnel)[ ]+(health|status|report)"
+        flags: "i"
+    input: ["dateRange"]
+    output: ["pipelineStats"]
+    mapped_layer:
+      api_endpoint: "GET /reports/pipeline-health"
+      application_function: "PipelineHealthReportHandler"
+      domain_method: "Analytics.pipelineHealth()"
+
+- unit_spec:
+    id: "ATS-RPT-RECRUITER-API"
+    category: "API/Endpoint"
+    name: "Get Recruiter Performance Report"
+    nlp_pattern:
+      intent: "generate recruiter performance report"
+      examples: ["Recruiter performance metrics"]
+    regex_pattern:
+      - pattern: "(recruiter)[ ]+(performance|productivity|report)"
+        flags: "i"
+    input: ["dateRange", "recruiterId"]
+    output: ["performanceStats"]
+    mapped_layer:
+      api_endpoint: "GET /reports/recruiter-performance"
+      application_function: "RecruiterPerformanceReportHandler"
+      domain_method: "Analytics.recruiterPerformance()"
+
+- unit_spec:
+    id: "ATS-RPT-DIVERSITY-API"
+    category: "API/Endpoint"
+    name: "Get Diversity Report"
+    nlp_pattern:
+      intent: "generate diversity hiring report"
+      examples: ["Diversity metrics", "Diversity hiring analysis"]
+    regex_pattern:
+      - pattern: "(diversity)[ ]+(report|analysis|metrics)"
+        flags: "i"
+    input: ["dateRange"]
+    output: ["diversityStats"]
+    mapped_layer:
+      api_endpoint: "GET /reports/diversity"
+      application_function: "DiversityReportHandler"
+      domain_method: "Analytics.diversity()"

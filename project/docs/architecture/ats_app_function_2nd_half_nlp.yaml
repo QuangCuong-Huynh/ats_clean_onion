@@ -1,0 +1,398 @@
+# ================================
+# Interview Application Functions
+# ================================
+- unit_spec:
+    id: "ATS-INT-SCHEDULE-FUNC"
+    category: "Application Function"
+    name: "Handle Schedule Interview"
+    nlp_pattern:
+      intent: "handle schedule interview"
+      examples: ["Schedule candidate interview"]
+    regex_pattern:
+      - pattern: "(schedule|book)[ ]+(interview)"
+        flags: "i"
+    input: ["candidateId", "datetime", "interviewers[]"]
+    output: ["interviewId"]
+    mapped_layer:
+      application_function: "ScheduleInterviewHandler"
+      domain_method: "Interview.schedule()"
+
+- unit_spec:
+    id: "ATS-INT-UPDATE-FUNC"
+    category: "Application Function"
+    name: "Handle Update Interview"
+    nlp_pattern:
+      intent: "handle update interview"
+      examples: ["Update interview schedule"]
+    regex_pattern:
+      - pattern: "(update|reschedule|edit)[ ]+(interview)"
+        flags: "i"
+    input: ["interviewId", "datetime", "interviewers[]"]
+    output: ["updatedInterview"]
+    mapped_layer:
+      application_function: "UpdateInterviewHandler"
+      domain_method: "Interview.updateSchedule()"
+
+- unit_spec:
+    id: "ATS-INT-CANCEL-FUNC"
+    category: "Application Function"
+    name: "Handle Cancel Interview"
+    nlp_pattern:
+      intent: "handle cancel interview"
+      examples: ["Cancel candidate interview"]
+    regex_pattern:
+      - pattern: "(cancel|delete|remove)[ ]+(interview)"
+        flags: "i"
+    input: ["interviewId"]
+    output: ["status"]
+    mapped_layer:
+      application_function: "CancelInterviewHandler"
+      domain_method: "Interview.cancel()"
+
+- unit_spec:
+    id: "ATS-INT-FEEDBACK-FUNC"
+    category: "Application Function"
+    name: "Handle Submit Interview Feedback"
+    nlp_pattern:
+      intent: "handle interview feedback"
+      examples: ["Submit interview feedback"]
+    regex_pattern:
+      - pattern: "(submit|add)[ ]+(interview)[ ]+(feedback)"
+        flags: "i"
+    input: ["interviewId", "feedback"]
+    output: ["status"]
+    mapped_layer:
+      application_function: "SubmitInterviewFeedbackHandler"
+      domain_method: "InterviewFeedback.submit()"
+
+- unit_spec:
+    id: "ATS-INT-GET-FUNC"
+    category: "Application Function"
+    name: "Handle Get Interview Details"
+    nlp_pattern:
+      intent: "handle get interview"
+      examples: ["Get interview details"]
+    regex_pattern:
+      - pattern: "(get|view)[ ]+(interview)"
+        flags: "i"
+    input: ["interviewId"]
+    output: ["InterviewDTO"]
+    mapped_layer:
+      application_function: "GetInterviewHandler"
+      domain_method: "InterviewRepository.findById()"
+
+- unit_spec:
+    id: "ATS-INT-LIST-FUNC"
+    category: "Application Function"
+    name: "Handle List Candidate Interviews"
+    nlp_pattern:
+      intent: "handle list interviews"
+      examples: ["List candidate interviews"]
+    regex_pattern:
+      - pattern: "(list|show|find)[ ]+(interviews)"
+        flags: "i"
+    input: ["candidateId"]
+    output: ["interviewList[]"]
+    mapped_layer:
+      application_function: "ListCandidateInterviewsHandler"
+      domain_method: "InterviewRepository.findByCandidate()"
+
+# ================================
+# Assessment Application Functions
+# ================================
+- unit_spec:
+    id: "ATS-ASM-LAUNCH-FUNC"
+    category: "Application Function"
+    name: "Handle Launch Assessment"
+    nlp_pattern:
+      intent: "handle launch assessment"
+      examples: ["Launch candidate test"]
+    regex_pattern:
+      - pattern: "(launch|start)[ ]+(assessment|test)"
+        flags: "i"
+    input: ["candidateId", "assessmentType"]
+    output: ["assessmentId"]
+    mapped_layer:
+      application_function: "LaunchAssessmentHandler"
+      domain_method: "Assessment.launch()"
+
+- unit_spec:
+    id: "ATS-ASM-SUBMIT-FUNC"
+    category: "Application Function"
+    name: "Handle Submit Assessment"
+    nlp_pattern:
+      intent: "handle submit assessment"
+      examples: ["Submit test answers"]
+    regex_pattern:
+      - pattern: "(submit)[ ]+(assessment|test)"
+        flags: "i"
+    input: ["assessmentId", "answers"]
+    output: ["status"]
+    mapped_layer:
+      application_function: "SubmitAssessmentHandler"
+      domain_method: "Assessment.submit()"
+
+- unit_spec:
+    id: "ATS-ASM-FETCH-FUNC"
+    category: "Application Function"
+    name: "Handle Fetch Assessment Result"
+    nlp_pattern:
+      intent: "handle fetch assessment"
+      examples: ["Get test results"]
+    regex_pattern:
+      - pattern: "(get|fetch|retrieve)[ ]+(assessment|test)[ ]+(result|score)"
+        flags: "i"
+    input: ["assessmentId"]
+    output: ["scoreReport"]
+    mapped_layer:
+      application_function: "FetchAssessmentResultHandler"
+      domain_method: "AssessmentResult.fetch()"
+
+- unit_spec:
+    id: "ATS-ASM-LIST-FUNC"
+    category: "Application Function"
+    name: "Handle List Candidate Assessments"
+    nlp_pattern:
+      intent: "handle list assessments"
+      examples: ["List candidate tests"]
+    regex_pattern:
+      - pattern: "(list|show|find)[ ]+(assessments|tests)"
+        flags: "i"
+    input: ["candidateId"]
+    output: ["assessmentList[]"]
+    mapped_layer:
+      application_function: "ListCandidateAssessmentsHandler"
+      domain_method: "AssessmentRepository.findByCandidate()"
+
+# ================================
+# Offer Application Functions
+# ================================
+- unit_spec:
+    id: "ATS-OFFER-CREATE-FUNC"
+    category: "Application Function"
+    name: "Handle Create Offer"
+    nlp_pattern:
+      intent: "handle create offer"
+      examples: ["Create job offer"]
+    regex_pattern:
+      - pattern: "(create|make)[ ]+(offer)"
+        flags: "i"
+    input: ["candidateId", "OfferDTO"]
+    output: ["offerId"]
+    mapped_layer:
+      application_function: "CreateOfferHandler"
+      domain_method: "Offer.create()"
+
+- unit_spec:
+    id: "ATS-OFFER-UPDATE-FUNC"
+    category: "Application Function"
+    name: "Handle Update Offer"
+    nlp_pattern:
+      intent: "handle update offer"
+      examples: ["Update job offer"]
+    regex_pattern:
+      - pattern: "(update|modify|edit)[ ]+(offer)"
+        flags: "i"
+    input: ["offerId", "OfferDTO"]
+    output: ["updatedOffer"]
+    mapped_layer:
+      application_function: "UpdateOfferHandler"
+      domain_method: "Offer.update()"
+
+- unit_spec:
+    id: "ATS-OFFER-APPROVE-FUNC"
+    category: "Application Function"
+    name: "Handle Approve Offer"
+    nlp_pattern:
+      intent: "handle approve offer"
+      examples: ["Approve job offer"]
+    regex_pattern:
+      - pattern: "(approve|authorize)[ ]+(offer)"
+        flags: "i"
+    input: ["offerId"]
+    output: ["status"]
+    mapped_layer:
+      application_function: "ApproveOfferHandler"
+      domain_method: "Offer.approve()"
+
+- unit_spec:
+    id: "ATS-OFFER-SEND-FUNC"
+    category: "Application Function"
+    name: "Handle Send Offer to Candidate"
+    nlp_pattern:
+      intent: "handle send offer"
+      examples: ["Send job offer to candidate"]
+    regex_pattern:
+      - pattern: "(send|deliver)[ ]+(offer)"
+        flags: "i"
+    input: ["offerId", "candidateId"]
+    output: ["status"]
+    mapped_layer:
+      application_function: "SendOfferHandler"
+      domain_method: "Offer.send()"
+
+- unit_spec:
+    id: "ATS-OFFER-ACCEPT-FUNC"
+    category: "Application Function"
+    name: "Handle Accept/Reject Offer"
+    nlp_pattern:
+      intent: "handle offer response"
+      examples: ["Candidate accept offer", "Candidate reject offer"]
+    regex_pattern:
+      - pattern: "(accept|reject)[ ]+(offer)"
+        flags: "i"
+    input: ["offerId", "response"]
+    output: ["status"]
+    mapped_layer:
+      application_function: "OfferResponseHandler"
+      domain_method: "Offer.respond()"
+
+# ================================
+# Workflow Application Functions
+# ================================
+- unit_spec:
+    id: "ATS-WF-ADVANCE-FUNC"
+    category: "Application Function"
+    name: "Handle Advance Workflow Stage"
+    nlp_pattern:
+      intent: "handle advance workflow"
+      examples: ["Advance candidate workflow stage"]
+    regex_pattern:
+      - pattern: "(advance|move)[ ]+(workflow|stage)"
+        flags: "i"
+    input: ["entityId", "nextStage"]
+    output: ["status"]
+    mapped_layer:
+      application_function: "AdvanceWorkflowHandler"
+      domain_method: "Workflow.advanceStage()"
+
+- unit_spec:
+    id: "ATS-WF-ROLLBACK-FUNC"
+    category: "Application Function"
+    name: "Handle Rollback Workflow Stage"
+    nlp_pattern:
+      intent: "handle rollback workflow"
+      examples: ["Rollback workflow stage"]
+    regex_pattern:
+      - pattern: "(rollback|revert)[ ]+(workflow|stage)"
+        flags: "i"
+    input: ["entityId", "previousStage"]
+    output: ["status"]
+    mapped_layer:
+      application_function: "RollbackWorkflowHandler"
+      domain_method: "Workflow.rollbackStage()"
+
+- unit_spec:
+    id: "ATS-WF-CONFIGURE-FUNC"
+    category: "Application Function"
+    name: "Handle Configure Workflow"
+    nlp_pattern:
+      intent: "handle configure workflow"
+      examples: ["Configure recruitment workflow"]
+    regex_pattern:
+      - pattern: "(configure|setup)[ ]+(workflow)"
+        flags: "i"
+    input: ["workflowConfig"]
+    output: ["status"]
+    mapped_layer:
+      application_function: "ConfigureWorkflowHandler"
+      domain_method: "Workflow.configure()"
+
+- unit_spec:
+    id: "ATS-WF-GET-FUNC"
+    category: "Application Function"
+    name: "Handle Get Workflow Status"
+    nlp_pattern:
+      intent: "handle get workflow status"
+      examples: ["Get candidate workflow stage"]
+    regex_pattern:
+      - pattern: "(get|view)[ ]+(workflow)[ ]+(status)"
+        flags: "i"
+    input: ["entityId"]
+    output: ["workflowStage"]
+    mapped_layer:
+      application_function: "GetWorkflowStatusHandler"
+      domain_method: "Workflow.getStatus()"
+
+# ================================
+# Reporting & Analytics Functions
+# ================================
+- unit_spec:
+    id: "ATS-RPT-GENERATE-FUNC"
+    category: "Application Function"
+    name: "Handle Generate Report"
+    nlp_pattern:
+      intent: "handle generate report"
+      examples: ["Generate hiring report"]
+    regex_pattern:
+      - pattern: "(generate|create)[ ]+(report)"
+        flags: "i"
+    input: ["reportType", "filters"]
+    output: ["reportId"]
+    mapped_layer:
+      application_function: "GenerateReportHandler"
+      domain_method: "Report.generate()"
+
+- unit_spec:
+    id: "ATS-RPT-GET-FUNC"
+    category: "Application Function"
+    name: "Handle Get Report"
+    nlp_pattern:
+      intent: "handle get report"
+      examples: ["Get report by id"]
+    regex_pattern:
+      - pattern: "(get|fetch|retrieve)[ ]+(report)"
+        flags: "i"
+    input: ["reportId"]
+    output: ["ReportDTO"]
+    mapped_layer:
+      application_function: "GetReportHandler"
+      domain_method: "ReportRepository.findById()"
+
+- unit_spec:
+    id: "ATS-RPT-LIST-FUNC"
+    category: "Application Function"
+    name: "Handle List Reports"
+    nlp_pattern:
+      intent: "handle list reports"
+      examples: ["List generated reports"]
+    regex_pattern:
+      - pattern: "(list|show)[ ]+(reports)"
+        flags: "i"
+    input: []
+    output: ["reportList[]"]
+    mapped_layer:
+      application_function: "ListReportsHandler"
+      domain_method: "ReportRepository.findAll()"
+
+- unit_spec:
+    id: "ATS-RPT-DASHBOARD-FUNC"
+    category: "Application Function"
+    name: "Handle Dashboard Metrics"
+    nlp_pattern:
+      intent: "handle dashboard metrics"
+      examples: ["Show hiring dashboard"]
+    regex_pattern:
+      - pattern: "(show|get)[ ]+(dashboard|metrics)"
+        flags: "i"
+    input: []
+    output: ["dashboardData"]
+    mapped_layer:
+      application_function: "DashboardMetricsHandler"
+      domain_method: "Dashboard.aggregate()"
+
+- unit_spec:
+    id: "ATS-RPT-EXPORT-FUNC"
+    category: "Application Function"
+    name: "Handle Export Report"
+    nlp_pattern:
+      intent: "handle export report"
+      examples: ["Export report to Excel"]
+    regex_pattern:
+      - pattern: "(export|download)[ ]+(report)"
+        flags: "i"
+    input: ["reportId", "format"]
+    output: ["fileUrl"]
+    mapped_layer:
+      application_function: "ExportReportHandler"
+      domain_method: "Report.export()"

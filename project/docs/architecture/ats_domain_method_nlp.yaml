@@ -1,0 +1,353 @@
+# ================================
+# Candidate Domain Methods
+# ================================
+- unit_spec:
+    id: "ATS-CANDIDATE-CREATE-METHOD"
+    category: "Domain Method"
+    name: "Create Candidate Profile"
+    nlp_pattern:
+      intent: "create candidate profile"
+      examples: ["Add new candidate profile", "Register applicant"]
+    regex_pattern:
+      - pattern: "(create|add|register)[ ]+(candidate|profile)"
+        flags: "i"
+    input: ["fullName", "email", "resume"]
+    output: ["candidateId", "status"]
+    mapped_layer:
+      entity: "Candidate"
+      method: "createProfile()"
+
+- unit_spec:
+    id: "ATS-CANDIDATE-UPDATE-METHOD"
+    category: "Domain Method"
+    name: "Update Candidate Profile"
+    nlp_pattern:
+      intent: "update candidate profile"
+      examples: ["Edit candidate details", "Update applicant info"]
+    regex_pattern:
+      - pattern: "(update|edit|modify)[ ]+(candidate|profile)"
+        flags: "i"
+    input: ["candidateId", "fieldsToUpdate"]
+    output: ["updatedCandidate"]
+    mapped_layer:
+      entity: "Candidate"
+      method: "updateProfile()"
+
+- unit_spec:
+    id: "ATS-CANDIDATE-ANONYMIZE-METHOD"
+    category: "Domain Method"
+    name: "Anonymize Candidate"
+    nlp_pattern:
+      intent: "anonymize candidate data"
+      examples: ["Mask candidate data", "Anonymize profile"]
+    regex_pattern:
+      - pattern: "(anonymize|mask)[ ]+(candidate|profile)"
+        flags: "i"
+    input: ["candidateId"]
+    output: ["status"]
+    mapped_layer:
+      entity: "Candidate"
+      method: "anonymize()"
+
+- unit_spec:
+    id: "ATS-CANDIDATE-TAG-METHOD"
+    category: "Domain Method"
+    name: "Tag Candidate"
+    nlp_pattern:
+      intent: "tag candidate"
+      examples: ["Add skill tag", "Attach label to candidate"]
+    regex_pattern:
+      - pattern: "(tag|label|categorize)[ ]+(candidate)"
+        flags: "i"
+    input: ["candidateId", "tags[]"]
+    output: ["status"]
+    mapped_layer:
+      entity: "Candidate"
+      method: "tag()"
+
+- unit_spec:
+    id: "ATS-CANDIDATE-VALIDATE-METHOD"
+    category: "Domain Method"
+    name: "Validate Candidate"
+    nlp_pattern:
+      intent: "validate candidate data"
+      examples: ["Validate candidate profile", "Check candidate record"]
+    regex_pattern:
+      - pattern: "(validate|check)[ ]+(candidate|profile)"
+        flags: "i"
+    input: ["candidateId"]
+    output: ["validationResult"]
+    mapped_layer:
+      entity: "Candidate"
+      method: "validate()"
+
+# ================================
+# Job Requisition Domain Methods
+# ================================
+- unit_spec:
+    id: "ATS-JOB-CREATE-METHOD"
+    category: "Domain Method"
+    name: "Create Job Requisition"
+    nlp_pattern:
+      intent: "create job requisition"
+      examples: ["Open new job requisition"]
+    regex_pattern:
+      - pattern: "(create|open)[ ]+(job|requisition)"
+        flags: "i"
+    input: ["title", "description", "department"]
+    output: ["jobId"]
+    mapped_layer:
+      entity: "JobRequisition"
+      method: "create()"
+
+- unit_spec:
+    id: "ATS-JOB-UPDATE-METHOD"
+    category: "Domain Method"
+    name: "Update Job Requisition"
+    nlp_pattern:
+      intent: "update job requisition"
+      examples: ["Modify job posting"]
+    regex_pattern:
+      - pattern: "(update|modify|edit)[ ]+(job|requisition)"
+        flags: "i"
+    input: ["jobId", "fieldsToUpdate"]
+    output: ["updatedJob"]
+    mapped_layer:
+      entity: "JobRequisition"
+      method: "update()"
+
+- unit_spec:
+    id: "ATS-JOB-PUBLISH-METHOD"
+    category: "Domain Method"
+    name: "Publish Job Requisition"
+    nlp_pattern:
+      intent: "publish job requisition"
+      examples: ["Make job live", "Post job"]
+    regex_pattern:
+      - pattern: "(publish|post)[ ]+(job|requisition)"
+        flags: "i"
+    input: ["jobId"]
+    output: ["status"]
+    mapped_layer:
+      entity: "JobRequisition"
+      method: "publish()"
+
+- unit_spec:
+    id: "ATS-JOB-CLOSE-METHOD"
+    category: "Domain Method"
+    name: "Close Job Requisition"
+    nlp_pattern:
+      intent: "close job requisition"
+      examples: ["Close job posting"]
+    regex_pattern:
+      - pattern: "(close|terminate)[ ]+(job|requisition)"
+        flags: "i"
+    input: ["jobId"]
+    output: ["status"]
+    mapped_layer:
+      entity: "JobRequisition"
+      method: "close()"
+
+# ================================
+# Application Domain Methods
+# ================================
+- unit_spec:
+    id: "ATS-APP-CREATE-METHOD"
+    category: "Domain Method"
+    name: "Create Application"
+    nlp_pattern:
+      intent: "create application"
+      examples: ["Submit new application"]
+    regex_pattern:
+      - pattern: "(create|submit|apply)[ ]+(application)"
+        flags: "i"
+    input: ["candidateId", "jobId"]
+    output: ["applicationId"]
+    mapped_layer:
+      entity: "Application"
+      method: "create()"
+
+- unit_spec:
+    id: "ATS-APP-ADVANCE-METHOD"
+    category: "Domain Method"
+    name: "Advance Application Stage"
+    nlp_pattern:
+      intent: "advance application stage"
+      examples: ["Promote application"]
+    regex_pattern:
+      - pattern: "(advance|promote|move)[ ]+(application)"
+        flags: "i"
+    input: ["applicationId", "stage"]
+    output: ["updatedStage"]
+    mapped_layer:
+      entity: "Application"
+      method: "advanceStage()"
+
+- unit_spec:
+    id: "ATS-APP-REJECT-METHOD"
+    category: "Domain Method"
+    name: "Reject Application"
+    nlp_pattern:
+      intent: "reject application"
+      examples: ["Reject application", "Decline candidate"]
+    regex_pattern:
+      - pattern: "(reject|decline)[ ]+(application)"
+        flags: "i"
+    input: ["applicationId", "reason"]
+    output: ["status"]
+    mapped_layer:
+      entity: "Application"
+      method: "reject()"
+
+- unit_spec:
+    id: "ATS-APP-WITHDRAW-METHOD"
+    category: "Domain Method"
+    name: "Withdraw Application"
+    nlp_pattern:
+      intent: "withdraw application"
+      examples: ["Withdraw application"]
+    regex_pattern:
+      - pattern: "(withdraw|remove)[ ]+(application)"
+        flags: "i"
+    input: ["applicationId"]
+    output: ["status"]
+    mapped_layer:
+      entity: "Application"
+      method: "withdraw()"
+
+# ================================
+# Interview Domain Methods
+# ================================
+- unit_spec:
+    id: "ATS-INT-SCHEDULE-METHOD"
+    category: "Domain Method"
+    name: "Schedule Interview"
+    nlp_pattern:
+      intent: "schedule interview"
+      examples: ["Book interview", "Set interview time"]
+    regex_pattern:
+      - pattern: "(schedule|book)[ ]+(interview)"
+        flags: "i"
+    input: ["candidateId", "interviewerId", "datetime"]
+    output: ["interviewId"]
+    mapped_layer:
+      entity: "Interview"
+      method: "schedule()"
+
+- unit_spec:
+    id: "ATS-INT-FEEDBACK-METHOD"
+    category: "Domain Method"
+    name: "Submit Interview Feedback"
+    nlp_pattern:
+      intent: "submit feedback"
+      examples: ["Give interview feedback"]
+    regex_pattern:
+      - pattern: "(feedback|review|rate)[ ]+(interview)"
+        flags: "i"
+    input: ["interviewId", "feedback", "rating"]
+    output: ["status"]
+    mapped_layer:
+      entity: "Interview"
+      method: "submitFeedback()"
+
+# ================================
+# Offer Domain Methods
+# ================================
+- unit_spec:
+    id: "ATS-OFFER-CREATE-METHOD"
+    category: "Domain Method"
+    name: "Create Offer"
+    nlp_pattern:
+      intent: "create offer"
+      examples: ["Generate job offer"]
+    regex_pattern:
+      - pattern: "(create|generate)[ ]+(offer)"
+        flags: "i"
+    input: ["applicationId", "salary"]
+    output: ["offerId"]
+    mapped_layer:
+      entity: "Offer"
+      method: "create()"
+
+- unit_spec:
+    id: "ATS-OFFER-APPROVE-METHOD"
+    category: "Domain Method"
+    name: "Approve Offer"
+    nlp_pattern:
+      intent: "approve offer"
+      examples: ["Approve offer letter"]
+    regex_pattern:
+      - pattern: "(approve|confirm)[ ]+(offer)"
+        flags: "i"
+    input: ["offerId"]
+    output: ["status"]
+    mapped_layer:
+      entity: "Offer"
+      method: "approve()"
+
+- unit_spec:
+    id: "ATS-OFFER-SIGN-METHOD"
+    category: "Domain Method"
+    name: "Sign Offer"
+    nlp_pattern:
+      intent: "sign offer"
+      examples: ["Sign job offer"]
+    regex_pattern:
+      - pattern: "(sign|accept)[ ]+(offer)"
+        flags: "i"
+    input: ["offerId", "candidateId"]
+    output: ["status"]
+    mapped_layer:
+      entity: "Offer"
+      method: "sign()"
+
+# ================================
+# Workflow Domain Methods
+# ================================
+- unit_spec:
+    id: "ATS-WORKFLOW-CREATE-METHOD"
+    category: "Domain Method"
+    name: "Create Workflow"
+    nlp_pattern:
+      intent: "create workflow"
+      examples: ["Add recruitment pipeline"]
+    regex_pattern:
+      - pattern: "(create|add)[ ]+(workflow|pipeline)"
+        flags: "i"
+    input: ["name", "stages"]
+    output: ["workflowId"]
+    mapped_layer:
+      entity: "Workflow"
+      method: "create()"
+
+- unit_spec:
+    id: "ATS-WORKFLOW-ADVANCE-METHOD"
+    category: "Domain Method"
+    name: "Advance Workflow"
+    nlp_pattern:
+      intent: "advance workflow"
+      examples: ["Move pipeline forward"]
+    regex_pattern:
+      - pattern: "(advance|progress|move)[ ]+(workflow|pipeline)"
+        flags: "i"
+    input: ["workflowId", "stage"]
+    output: ["status"]
+    mapped_layer:
+      entity: "Workflow"
+      method: "advance()"
+
+- unit_spec:
+    id: "ATS-WORKFLOW-ROLLBACK-METHOD"
+    category: "Domain Method"
+    name: "Rollback Workflow"
+    nlp_pattern:
+      intent: "rollback workflow"
+      examples: ["Revert workflow"]
+    regex_pattern:
+      - pattern: "(rollback|revert)[ ]+(workflow|pipeline)"
+        flags: "i"
+    input: ["workflowId", "stage"]
+    output: ["status"]
+    mapped_layer:
+      entity: "Workflow"
+      method: "rollback()"

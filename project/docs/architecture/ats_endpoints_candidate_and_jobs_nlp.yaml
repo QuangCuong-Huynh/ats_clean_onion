@@ -1,0 +1,175 @@
+# ================================
+# Candidate APIs
+# ================================
+- unit_spec:
+    id: "ATS-CANDIDATE-CREATE-API"
+    category: "API/Endpoint"
+    name: "Create Candidate"
+    nlp_pattern:
+      intent: "create candidate"
+      examples: ["Add new candidate", "Register applicant profile"]
+    regex_pattern:
+      - pattern: "(create|add|register)[ ]+(candidate|applicant)"
+        flags: "i"
+    input: ["fullName", "email", "resume"]
+    output: ["candidateId", "status"]
+    mapped_layer:
+      api_endpoint: "POST /candidates"
+      application_function: "CreateCandidateHandler"
+      domain_method: "Candidate.createProfile()"
+
+- unit_spec:
+    id: "ATS-CANDIDATE-GET-API"
+    category: "API/Endpoint"
+    name: "Get Candidate by Id"
+    nlp_pattern:
+      intent: "view candidate"
+      examples: ["Get candidate profile", "View applicant details"]
+    regex_pattern:
+      - pattern: "(get|view|show)[ ]+(candidate|applicant)"
+        flags: "i"
+    input: ["candidateId"]
+    output: ["candidateProfile"]
+    mapped_layer:
+      api_endpoint: "GET /candidates/{id}"
+      application_function: "GetCandidateHandler"
+      domain_method: "CandidateRepository.findById()"
+
+- unit_spec:
+    id: "ATS-CANDIDATE-UPDATE-API"
+    category: "API/Endpoint"
+    name: "Update Candidate"
+    nlp_pattern:
+      intent: "update candidate"
+      examples: ["Edit candidate info", "Update applicant profile"]
+    regex_pattern:
+      - pattern: "(update|edit|modify)[ ]+(candidate|applicant)"
+        flags: "i"
+    input: ["candidateId", "fullName", "email", "tags"]
+    output: ["updatedCandidate"]
+    mapped_layer:
+      api_endpoint: "PUT /candidates/{id}"
+      application_function: "UpdateCandidateHandler"
+      domain_method: "Candidate.updateProfile()"
+
+- unit_spec:
+    id: "ATS-CANDIDATE-DELETE-API"
+    category: "API/Endpoint"
+    name: "Delete Candidate"
+    nlp_pattern:
+      intent: "delete candidate"
+      examples: ["Remove candidate", "Delete applicant record"]
+    regex_pattern:
+      - pattern: "(delete|remove)[ ]+(candidate|applicant)"
+        flags: "i"
+    input: ["candidateId"]
+    output: ["status"]
+    mapped_layer:
+      api_endpoint: "DELETE /candidates/{id}"
+      application_function: "DeleteCandidateHandler"
+      domain_method: "Candidate.deleteProfile()"
+
+- unit_spec:
+    id: "ATS-CANDIDATE-SEARCH-API"
+    category: "API/Endpoint"
+    name: "Search Candidates"
+    nlp_pattern:
+      intent: "search candidate"
+      examples: ["Find candidates by skill", "Search applicants"]
+    regex_pattern:
+      - pattern: "(find|search|filter)[ ]+(candidate|applicant)(s)?"
+        flags: "i"
+    input: ["filters", "status", "skill", "experience"]
+    output: ["candidateList[]"]
+    mapped_layer:
+      api_endpoint: "GET /candidates?filters=..."
+      application_function: "SearchCandidateHandler"
+      domain_method: "CandidateRepository.findByCriteria()"
+
+# ================================
+# Job Requisition APIs
+# ================================
+- unit_spec:
+    id: "ATS-JOB-CREATE-API"
+    category: "API/Endpoint"
+    name: "Create Job Requisition"
+    nlp_pattern:
+      intent: "create job requisition"
+      examples: ["Add new job", "Create job opening"]
+    regex_pattern:
+      - pattern: "(create|add|open)[ ]+(job|position|requisition)"
+        flags: "i"
+    input: ["title", "description", "department", "location"]
+    output: ["jobId", "status"]
+    mapped_layer:
+      api_endpoint: "POST /jobs"
+      application_function: "CreateJobHandler"
+      domain_method: "JobRequisition.create()"
+
+- unit_spec:
+    id: "ATS-JOB-GET-API"
+    category: "API/Endpoint"
+    name: "Get Job Requisition"
+    nlp_pattern:
+      intent: "get job requisition"
+      examples: ["View job posting", "Get job details"]
+    regex_pattern:
+      - pattern: "(get|view|show)[ ]+(job|requisition)"
+        flags: "i"
+    input: ["jobId"]
+    output: ["jobProfile"]
+    mapped_layer:
+      api_endpoint: "GET /jobs/{id}"
+      application_function: "GetJobHandler"
+      domain_method: "JobRepository.findById()"
+
+- unit_spec:
+    id: "ATS-JOB-UPDATE-API"
+    category: "API/Endpoint"
+    name: "Update Job Requisition"
+    nlp_pattern:
+      intent: "update job requisition"
+      examples: ["Edit job posting", "Update job details"]
+    regex_pattern:
+      - pattern: "(update|edit|modify)[ ]+(job|requisition)"
+        flags: "i"
+    input: ["jobId", "title", "description", "status"]
+    output: ["updatedJob"]
+    mapped_layer:
+      api_endpoint: "PUT /jobs/{id}"
+      application_function: "UpdateJobHandler"
+      domain_method: "JobRequisition.update()"
+
+- unit_spec:
+    id: "ATS-JOB-DELETE-API"
+    category: "API/Endpoint"
+    name: "Delete Job Requisition"
+    nlp_pattern:
+      intent: "delete job requisition"
+      examples: ["Remove job posting", "Close job permanently"]
+    regex_pattern:
+      - pattern: "(delete|remove|terminate)[ ]+(job|requisition)"
+        flags: "i"
+    input: ["jobId"]
+    output: ["status"]
+    mapped_layer:
+      api_endpoint: "DELETE /jobs/{id}"
+      application_function: "DeleteJobHandler"
+      domain_method: "JobRequisition.close()"
+
+- unit_spec:
+    id: "ATS-JOB-PUBLISH-API"
+    category: "API/Endpoint"
+    name: "Publish Job"
+    nlp_pattern:
+      intent: "publish job posting"
+      examples: ["Publish job requisition", "Make job live"]
+    regex_pattern:
+      - pattern: "(publish|post|advertise)[ ]+(job)"
+        flags: "i"
+    input: ["jobId"]
+    output: ["status"]
+    mapped_layer:
+      api_endpoint: "POST /jobs/{id}/publish"
+      application_function: "PublishJobHandler"
+      domain_method: "JobRequisition.publish()"

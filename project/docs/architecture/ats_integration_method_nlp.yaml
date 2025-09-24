@@ -1,0 +1,235 @@
+# ================================
+# Notification Service (Email/SMS)
+# ================================
+- unit_spec:
+    id: "ATS-EMAIL-SEND-METHOD"
+    category: "Integration Method"
+    name: "Send Email Notification"
+    nlp_pattern:
+      intent: "send email"
+      examples: ["Send offer letter email", "Email candidate"]
+    regex_pattern:
+      - pattern: "(send|notify)[ ]+(email)"
+        flags: "i"
+    input: ["to", "subject", "body", "templateId"]
+    output: ["status"]
+    mapped_layer:
+      service: "NotificationService"
+      method: "sendEmail()"
+      external: "SMTP/SES"
+
+- unit_spec:
+    id: "ATS-SMS-SEND-METHOD"
+    category: "Integration Method"
+    name: "Send SMS Notification"
+    nlp_pattern:
+      intent: "send sms"
+      examples: ["Send interview reminder SMS"]
+    regex_pattern:
+      - pattern: "(send|notify)[ ]+(sms|text)"
+        flags: "i"
+    input: ["phone", "message"]
+    output: ["status"]
+    mapped_layer:
+      service: "NotificationService"
+      method: "sendSMS()"
+      external: "Twilio/Message API"
+
+- unit_spec:
+    id: "ATS-BULK-MSG-METHOD"
+    category: "Integration Method"
+    name: "Send Bulk Notification"
+    nlp_pattern:
+      intent: "bulk notify"
+      examples: ["Send mass email to candidates"]
+    regex_pattern:
+      - pattern: "(bulk|mass)[ ]+(email|sms|message)"
+        flags: "i"
+    input: ["recipients[]", "templateId"]
+    output: ["status"]
+    mapped_layer:
+      service: "NotificationService"
+      method: "sendBulk()"
+      external: "Mailchimp/Bulk SMS API"
+
+# ================================
+# Calendar Integration
+# ================================
+- unit_spec:
+    id: "ATS-CALENDAR-SCHEDULE-METHOD"
+    category: "Integration Method"
+    name: "Schedule Calendar Event"
+    nlp_pattern:
+      intent: "schedule calendar"
+      examples: ["Schedule interview in calendar"]
+    regex_pattern:
+      - pattern: "(schedule|book)[ ]+(calendar|event)"
+        flags: "i"
+    input: ["eventId", "title", "datetime", "attendees[]"]
+    output: ["status"]
+    mapped_layer:
+      service: "CalendarService"
+      method: "scheduleEvent()"
+      external: "Google/Outlook API"
+
+- unit_spec:
+    id: "ATS-CALENDAR-UPDATE-METHOD"
+    category: "Integration Method"
+    name: "Update Calendar Event"
+    nlp_pattern:
+      intent: "update calendar"
+      examples: ["Reschedule interview in calendar"]
+    regex_pattern:
+      - pattern: "(update|edit|reschedule)[ ]+(calendar|event)"
+        flags: "i"
+    input: ["eventId", "datetime"]
+    output: ["status"]
+    mapped_layer:
+      service: "CalendarService"
+      method: "updateEvent()"
+      external: "Google/Outlook API"
+
+- unit_spec:
+    id: "ATS-CALENDAR-CANCEL-METHOD"
+    category: "Integration Method"
+    name: "Cancel Calendar Event"
+    nlp_pattern:
+      intent: "cancel calendar event"
+      examples: ["Cancel scheduled interview"]
+    regex_pattern:
+      - pattern: "(cancel|delete|remove)[ ]+(event|calendar)"
+        flags: "i"
+    input: ["eventId"]
+    output: ["status"]
+    mapped_layer:
+      service: "CalendarService"
+      method: "cancelEvent()"
+      external: "Google/Outlook API"
+
+# ================================
+# Resume Parser Integration
+# ================================
+- unit_spec:
+    id: "ATS-RESUME-PARSE-METHOD"
+    category: "Integration Method"
+    name: "Parse Resume"
+    nlp_pattern:
+      intent: "parse resume"
+      examples: ["Extract data from resume"]
+    regex_pattern:
+      - pattern: "(parse|extract)[ ]+(resume|cv)"
+        flags: "i"
+    input: ["resumeFile"]
+    output: ["parsedProfile"]
+    mapped_layer:
+      service: "ResumeParserService"
+      method: "parse()"
+      external: "Sovren/DocParser API"
+
+- unit_spec:
+    id: "ATS-RESUME-NORMALIZE-METHOD"
+    category: "Integration Method"
+    name: "Normalize Resume Data"
+    nlp_pattern:
+      intent: "normalize resume"
+      examples: ["Clean extracted resume data"]
+    regex_pattern:
+      - pattern: "(normalize|clean)[ ]+(resume|cv)"
+        flags: "i"
+    input: ["parsedProfile"]
+    output: ["normalizedProfile"]
+    mapped_layer:
+      service: "ResumeParserService"
+      method: "normalize()"
+      external: "Internal Data Normalizer"
+
+# ================================
+# Assessment Integration
+# ================================
+- unit_spec:
+    id: "ATS-ASM-LAUNCH-METHOD"
+    category: "Integration Method"
+    name: "Launch Assessment"
+    nlp_pattern:
+      intent: "launch assessment"
+      examples: ["Start coding test"]
+    regex_pattern:
+      - pattern: "(launch|start|initiate)[ ]+(assessment|test)"
+        flags: "i"
+    input: ["candidateId", "assessmentType"]
+    output: ["assessmentSessionId"]
+    mapped_layer:
+      service: "AssessmentService"
+      method: "launch()"
+      external: "Codility/HackerRank API"
+
+- unit_spec:
+    id: "ATS-ASM-FETCH-METHOD"
+    category: "Integration Method"
+    name: "Fetch Assessment Score"
+    nlp_pattern:
+      intent: "fetch assessment results"
+      examples: ["Get coding test score"]
+    regex_pattern:
+      - pattern: "(fetch|get|retrieve)[ ]+(assessment|test)[ ]+(result|score)"
+        flags: "i"
+    input: ["assessmentSessionId"]
+    output: ["score", "feedback"]
+    mapped_layer:
+      service: "AssessmentService"
+      method: "fetchScore()"
+      external: "Codility/HackerRank API"
+
+# ================================
+# Document / Offer Integration
+# ================================
+- unit_spec:
+    id: "ATS-DOC-GENERATE-METHOD"
+    category: "Integration Method"
+    name: "Generate Offer Document"
+    nlp_pattern:
+      intent: "generate offer document"
+      examples: ["Generate offer letter PDF"]
+    regex_pattern:
+      - pattern: "(generate|create)[ ]+(offer|document|letter)"
+        flags: "i"
+    input: ["offerId", "templateId"]
+    output: ["documentUrl"]
+    mapped_layer:
+      service: "DocumentService"
+      method: "generateOfferDoc()"
+      external: "DocGen API"
+
+- unit_spec:
+    id: "ATS-DOC-SIGN-METHOD"
+    category: "Integration Method"
+    name: "Sign Offer Document"
+    nlp_pattern:
+      intent: "sign offer document"
+      examples: ["Candidate signs offer letter"]
+    regex_pattern:
+      - pattern: "(sign|accept)[ ]+(offer|document)"
+        flags: "i"
+    input: ["documentId", "candidateId"]
+    output: ["status"]
+    mapped_layer:
+      service: "DocumentService"
+      method: "signDoc()"
+      external: "DocuSign/AdobeSign"
+
+- unit_spec:
+    id: "ATS-DOC-ARCHIVE-METHOD"
+    category: "Integration Method"
+    name: "Archive Offer Document"
+    nlp_pattern:
+      intent: "archive offer document"
+      examples: ["Archive signed offer letter"]
+    regex_pattern:
+      - pattern: "(archive|store)[ ]+(offer|document)"
+        flags: "i"
+    input: ["documentId"]
+    output: ["status"]
+    mapped_layer:
+      service: "DocumentService"
+      method: "archiveDoc()"
+      external: "S3/Blob Storage"

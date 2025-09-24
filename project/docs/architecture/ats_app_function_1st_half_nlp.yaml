@@ -1,0 +1,289 @@
+# ================================
+# Candidate Application Functions
+# ================================
+- unit_spec:
+    id: "ATS-CANDIDATE-CREATE-FUNC"
+    category: "Application Function"
+    name: "Handle Create Candidate"
+    nlp_pattern:
+      intent: "handle create candidate"
+      examples: ["Process candidate creation"]
+    regex_pattern:
+      - pattern: "(create)[ ]+(candidate)"
+        flags: "i"
+    input: ["CandidateDTO"]
+    output: ["candidateId"]
+    mapped_layer:
+      application_function: "CreateCandidateHandler"
+      domain_method: "Candidate.createProfile()"
+      repository: "CandidateRepository.save()"
+
+- unit_spec:
+    id: "ATS-CANDIDATE-GET-FUNC"
+    category: "Application Function"
+    name: "Handle Get Candidate"
+    nlp_pattern:
+      intent: "handle get candidate"
+      examples: ["Process get candidate by id"]
+    regex_pattern:
+      - pattern: "(get|retrieve)[ ]+(candidate)"
+        flags: "i"
+    input: ["candidateId"]
+    output: ["CandidateDTO"]
+    mapped_layer:
+      application_function: "GetCandidateHandler"
+      domain_method: "CandidateRepository.findById()"
+
+- unit_spec:
+    id: "ATS-CANDIDATE-UPDATE-FUNC"
+    category: "Application Function"
+    name: "Handle Update Candidate"
+    nlp_pattern:
+      intent: "handle update candidate"
+      examples: ["Process update candidate profile"]
+    regex_pattern:
+      - pattern: "(update|modify)[ ]+(candidate)"
+        flags: "i"
+    input: ["candidateId", "CandidateDTO"]
+    output: ["updatedCandidate"]
+    mapped_layer:
+      application_function: "UpdateCandidateHandler"
+      domain_method: "Candidate.updateProfile()"
+      repository: "CandidateRepository.update()"
+
+- unit_spec:
+    id: "ATS-CANDIDATE-DELETE-FUNC"
+    category: "Application Function"
+    name: "Handle Delete Candidate"
+    nlp_pattern:
+      intent: "handle delete candidate"
+      examples: ["Process delete candidate"]
+    regex_pattern:
+      - pattern: "(delete|remove)[ ]+(candidate)"
+        flags: "i"
+    input: ["candidateId"]
+    output: ["status"]
+    mapped_layer:
+      application_function: "DeleteCandidateHandler"
+      domain_method: "Candidate.deleteProfile()"
+      repository: "CandidateRepository.delete()"
+
+- unit_spec:
+    id: "ATS-CANDIDATE-SEARCH-FUNC"
+    category: "Application Function"
+    name: "Handle Search Candidates"
+    nlp_pattern:
+      intent: "handle search candidates"
+      examples: ["Process search candidates"]
+    regex_pattern:
+      - pattern: "(search|find|filter)[ ]+(candidates?)"
+        flags: "i"
+    input: ["filters"]
+    output: ["candidateList[]"]
+    mapped_layer:
+      application_function: "SearchCandidateHandler"
+      domain_method: "CandidateRepository.findByCriteria()"
+
+# ================================
+# Job Requisition Application Functions
+# ================================
+- unit_spec:
+    id: "ATS-JOB-CREATE-FUNC"
+    category: "Application Function"
+    name: "Handle Create Job"
+    nlp_pattern:
+      intent: "handle create job requisition"
+      examples: ["Process job creation"]
+    regex_pattern:
+      - pattern: "(create|open)[ ]+(job)"
+        flags: "i"
+    input: ["JobDTO"]
+    output: ["jobId"]
+    mapped_layer:
+      application_function: "CreateJobHandler"
+      domain_method: "JobRequisition.create()"
+      repository: "JobRepository.save()"
+
+- unit_spec:
+    id: "ATS-JOB-GET-FUNC"
+    category: "Application Function"
+    name: "Handle Get Job"
+    nlp_pattern:
+      intent: "handle get job"
+      examples: ["Process get job"]
+    regex_pattern:
+      - pattern: "(get|retrieve)[ ]+(job)"
+        flags: "i"
+    input: ["jobId"]
+    output: ["JobDTO"]
+    mapped_layer:
+      application_function: "GetJobHandler"
+      domain_method: "JobRepository.findById()"
+
+- unit_spec:
+    id: "ATS-JOB-UPDATE-FUNC"
+    category: "Application Function"
+    name: "Handle Update Job"
+    nlp_pattern:
+      intent: "handle update job"
+      examples: ["Process job update"]
+    regex_pattern:
+      - pattern: "(update|edit|modify)[ ]+(job)"
+        flags: "i"
+    input: ["jobId", "JobDTO"]
+    output: ["updatedJob"]
+    mapped_layer:
+      application_function: "UpdateJobHandler"
+      domain_method: "JobRequisition.update()"
+      repository: "JobRepository.update()"
+
+- unit_spec:
+    id: "ATS-JOB-DELETE-FUNC"
+    category: "Application Function"
+    name: "Handle Delete Job"
+    nlp_pattern:
+      intent: "handle delete job"
+      examples: ["Process job delete"]
+    regex_pattern:
+      - pattern: "(delete|remove)[ ]+(job)"
+        flags: "i"
+    input: ["jobId"]
+    output: ["status"]
+    mapped_layer:
+      application_function: "DeleteJobHandler"
+      domain_method: "JobRequisition.close()"
+      repository: "JobRepository.delete()"
+
+- unit_spec:
+    id: "ATS-JOB-PUBLISH-FUNC"
+    category: "Application Function"
+    name: "Handle Publish Job"
+    nlp_pattern:
+      intent: "handle publish job"
+      examples: ["Process job publish"]
+    regex_pattern:
+      - pattern: "(publish|post)[ ]+(job)"
+        flags: "i"
+    input: ["jobId"]
+    output: ["status"]
+    mapped_layer:
+      application_function: "PublishJobHandler"
+      domain_method: "JobRequisition.publish()"
+
+# ================================
+# Application Application Functions
+# ================================
+- unit_spec:
+    id: "ATS-APP-CREATE-FUNC"
+    category: "Application Function"
+    name: "Handle Create Application"
+    nlp_pattern:
+      intent: "handle create application"
+      examples: ["Process new application"]
+    regex_pattern:
+      - pattern: "(create|apply)[ ]+(application)"
+        flags: "i"
+    input: ["ApplicationDTO"]
+    output: ["applicationId"]
+    mapped_layer:
+      application_function: "CreateApplicationHandler"
+      domain_method: "Application.create()"
+      repository: "ApplicationRepository.save()"
+
+- unit_spec:
+    id: "ATS-APP-GET-FUNC"
+    category: "Application Function"
+    name: "Handle Get Application"
+    nlp_pattern:
+      intent: "handle get application"
+      examples: ["Process get application"]
+    regex_pattern:
+      - pattern: "(get|view)[ ]+(application)"
+        flags: "i"
+    input: ["applicationId"]
+    output: ["ApplicationDTO"]
+    mapped_layer:
+      application_function: "GetApplicationHandler"
+      domain_method: "ApplicationRepository.findById()"
+
+- unit_spec:
+    id: "ATS-APP-UPDATE-FUNC"
+    category: "Application Function"
+    name: "Handle Update Application"
+    nlp_pattern:
+      intent: "handle update application"
+      examples: ["Process application update"]
+    regex_pattern:
+      - pattern: "(update|edit|modify)[ ]+(application)"
+        flags: "i"
+    input: ["applicationId", "ApplicationDTO"]
+    output: ["updatedApplication"]
+    mapped_layer:
+      application_function: "UpdateApplicationHandler"
+      domain_method: "Application.update()"
+      repository: "ApplicationRepository.update()"
+
+- unit_spec:
+    id: "ATS-APP-DELETE-FUNC"
+    category: "Application Function"
+    name: "Handle Delete Application"
+    nlp_pattern:
+      intent: "handle delete application"
+      examples: ["Process application delete"]
+    regex_pattern:
+      - pattern: "(delete|remove|withdraw)[ ]+(application)"
+        flags: "i"
+    input: ["applicationId"]
+    output: ["status"]
+    mapped_layer:
+      application_function: "DeleteApplicationHandler"
+      domain_method: "Application.withdraw()"
+      repository: "ApplicationRepository.delete()"
+
+- unit_spec:
+    id: "ATS-APP-SEARCH-FUNC"
+    category: "Application Function"
+    name: "Handle Search Applications"
+    nlp_pattern:
+      intent: "handle search applications"
+      examples: ["Process search applications"]
+    regex_pattern:
+      - pattern: "(search|find|list)[ ]+(applications?)"
+        flags: "i"
+    input: ["filters"]
+    output: ["applicationList[]"]
+    mapped_layer:
+      application_function: "SearchApplicationHandler"
+      domain_method: "ApplicationRepository.findByCriteria()"
+
+- unit_spec:
+    id: "ATS-APP-ADVANCE-FUNC"
+    category: "Application Function"
+    name: "Handle Advance Application"
+    nlp_pattern:
+      intent: "handle advance application"
+      examples: ["Move application to next stage"]
+    regex_pattern:
+      - pattern: "(advance|promote|move)[ ]+(application)"
+        flags: "i"
+    input: ["applicationId", "nextStage"]
+    output: ["updatedStage"]
+    mapped_layer:
+      application_function: "AdvanceApplicationStageHandler"
+      domain_method: "Application.advanceStage()"
+
+- unit_spec:
+    id: "ATS-APP-REJECT-FUNC"
+    category: "Application Function"
+    name: "Handle Reject Application"
+    nlp_pattern:
+      intent: "handle reject application"
+      examples: ["Process reject application"]
+    regex_pattern:
+      - pattern: "(reject|decline)[ ]+(application)"
+        flags: "i"
+    input: ["applicationId", "reason"]
+    output: ["status"]
+    mapped_layer:
+      application_function: "RejectApplicationHandler"
+      domain_method: "Application.reject()"
