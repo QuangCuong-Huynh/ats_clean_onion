@@ -1,0 +1,52 @@
+{
+  "image": "mcr.microsoft.com/devcontainers/universal:2",
+  "hostRequirements": {
+    "cpus": 4
+  },
+  "waitFor": "onCreateCommand",
+  "updateContentCommand": "pip install -r requirements.txt && python manage.py migrate",
+  "postCreateCommand": "cp .env.example .env",
+  "postAttachCommand": {
+    "server": "python manage.py runserver"
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-python.python",
+        "ms-python.black-formatter",
+        "ms-python.isort",
+        "batisteo.vscode-django",
+        "dbaeumer.vscode-eslint",
+        "esbenp.prettier-vscode",
+        //  Utilities & Collaboration
+        "ms-vsliveshare.vsliveshare",
+        "yzhang.markdown-all-in-one",
+        "hediet.vscode-drawio",
+        "adpyke.codesnap",
+        "pkief.material-icon-theme",
+        "zhuangtongfa.Material-theme",
+        //  Security & DevSecOps (as before)
+        "sonarsource.sonarlint-vscode",
+        "snyk-security.snyk-vscode-plugin",
+        "aquasecurity.trivy-vscode",
+        "bridgecrew.checkov",
+        "zricethezav.gitleaks",
+        "owasp-dependency-check.owasp-dependency-check",
+        //  Data / DB
+        "mtxr.sqltools",
+        //  Cloud & Infra
+        "ms-azuretools.vscode-azurefunctions",
+        "amazonwebservices.aws-toolkit-vscode",
+      ]
+    }
+  },
+  "portsAttributes": {
+    "8000": {
+      "label": "Application",
+      "onAutoForward": "openPreview"
+    }
+  },
+  "forwardPorts": [
+    8000
+  ]
+}
