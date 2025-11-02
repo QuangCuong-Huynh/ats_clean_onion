@@ -1,10 +1,4 @@
 # APPLICANT TRACKING SYSTEM MODULE
-Perfect 👍 — let’s refine the **README.md** to be **basic but professional**, and add:
-
-1. **Mermaid diagrams** → requirements, architecture, service interactions.
-2. **Azure Functions option** (besides AWS Lambda).
-
----
 
 # ATS Module Repo
 
